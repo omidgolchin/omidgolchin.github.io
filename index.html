@@ -19,15 +19,15 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#tools">Skip to the tools</a>
+<a class="skip" href="#libraries">Skip to the library</a>
 
 <header class="site-header">
   <div class="wrap header-row">
     <p class="site-name">Omid Golchin</p>
     <nav aria-label="Site">
+      <a href="#libraries">Library</a>
       <a href="#tools">Tools</a>
       <a href="#research">Research</a>
-      <a href="#libraries">Library</a>
       <a href="#about">About</a>
       <a href="https://www.linkedin.com/in/omidgolchin/">LinkedIn</a>
       <a href="https://github.com/omidgolchin">GitHub</a>
@@ -42,11 +42,26 @@
     <h1>I build simulation and decision tools for engineering and operations, and I study how far AI and simulation outputs can be trusted when decisions depend on them.</h1>
     <p class="hero-sub">Mechanical engineer and MBA, applying for PhD research in AI for engineering, operations and decisions.</p>
     <p class="hero-actions">
-      <a class="btn btn-primary" href="#tools">See the tools</a>
+      <a class="btn btn-primary" href="#libraries">See the library</a>
+      <a class="btn" href="#tools">See the tools</a>
       <a class="btn" href="#research">See the research</a>
       <a class="btn" href="https://www.linkedin.com/in/omidgolchin/">LinkedIn</a>
     </p>
     <p class="tools-note">The thread through all of it is one question: when can a model's output, whether from an AI agent or a simulator, be trusted enough to act on? I test that with preregistered studies, I check it with validated simulators and a public library, and I turn what holds up into tools other people can use. Where a result did not hold up, the page says so.</p>
+  </section>
+
+  <section id="libraries" aria-labelledby="libraries-h">
+    <h2 id="libraries-h">Library</h2>
+    <article class="study">
+      <header class="study-head">
+        <h4><a href="https://github.com/omidgolchin/spreadgate">spreadgate — a Python library for checking simulated populations</a></h4>
+        <span class="badge badge-live">Public · v0.2.2</span>
+      </header>
+      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. 77 tests; MIT licence; install from GitHub (not on PyPI yet).</p>
+      <p>Honest status: the part that works out in advance how much data a decisive check needs did not meet its pre-set bar, and is being rebuilt.</p>
+      <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
+    </article>
+    <p class="tools-note">The browser tools below are the ready-to-use side of the same work. The library is where the checking method itself lives.</p>
   </section>
 
   <section id="tools" aria-labelledby="tools-h">
@@ -268,19 +283,6 @@
     </div>
   </section>
 
-  <section id="libraries" aria-labelledby="libraries-h">
-    <h2 id="libraries-h">Library</h2>
-    <article class="study">
-      <header class="study-head">
-        <h4><a href="https://github.com/omidgolchin/spreadgate">spreadgate — a Python library for checking simulated populations</a></h4>
-        <span class="badge badge-live">Public · v0.2.2</span>
-      </header>
-      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. 77 tests; MIT licence; install from GitHub (not on PyPI yet).</p>
-      <p>Honest status: the part that works out in advance how much data a decisive check needs did not meet its pre-set bar, and is being rebuilt.</p>
-      <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
-    </article>
-    <p class="tools-note">The browser tools above are the ready-to-use side of the same work. The library is where the checking method itself lives.</p>
-  </section>
 
   <section id="about" aria-labelledby="about-h">
     <h2 id="about-h">About</h2>

@@ -289,3 +289,5 @@ h2::before {
   html { scroll-padding-top: 1rem; }
   .study { padding: var(--sp-4); }
 }
+
+#libraries .tools-note { margin-top: var(--sp-3); }
