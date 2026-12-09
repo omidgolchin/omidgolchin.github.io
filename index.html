@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omid Golchin — Decision tools and LLM evaluation</title>
-<meta name="description" content="Omid Golchin builds validated tools and a Python library for decision-making under uncertainty, and runs preregistered studies on how far LLM and agent outputs can be trusted for decisions.">
+<title>Omid Golchin — Simulation and decision tools, trust in AI outputs</title>
+<meta name="description" content="Omid Golchin builds simulation and decision tools for engineering and operations, a public Python library for checking simulated populations, and runs preregistered studies on how far AI and simulation outputs can be trusted for decisions.">
 <link rel="canonical" href="https://omidgolchin.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Omid Golchin — Decision tools and LLM evaluation">
-<meta property="og:description" content="Tools that make classic decision and simulation methods easy to use, and research on how far LLM and agent outputs can be trusted.">
+<meta property="og:title" content="Omid Golchin — Simulation and decision tools, trust in AI outputs">
+<meta property="og:description" content="Simulation and decision tools for engineering and operations, and research on how far AI and simulation outputs can be trusted.">
 <meta property="og:url" content="https://omidgolchin.github.io/">
 <meta property="og:image" content="https://omidgolchin.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,9 +25,9 @@
   <div class="wrap header-row">
     <p class="site-name">Omid Golchin</p>
     <nav aria-label="Site">
+      <a href="#tools">Tools</a>
       <a href="#research">Research</a>
       <a href="#libraries">Library</a>
-      <a href="#tools">Tools</a>
       <a href="#about">About</a>
       <a href="https://www.linkedin.com/in/omidgolchin/">LinkedIn</a>
       <a href="https://github.com/omidgolchin">GitHub</a>
@@ -39,19 +39,83 @@
 <main class="wrap">
 
   <section class="hero">
-    <h1>I build tools that make classic decision and simulation methods easy to use, and I study how far LLM and agent outputs can be trusted: how repeatable, how well calibrated, how reliable.</h1>
+    <h1>I build simulation and decision tools for engineering and operations, and I study how far AI and simulation outputs can be trusted when decisions depend on them.</h1>
     <p class="hero-sub">Mechanical engineer and MBA, applying for PhD research in AI for engineering, operations and decisions.</p>
     <p class="hero-actions">
-      <a class="btn btn-primary" href="#research">See the research</a>
-      <a class="btn" href="#tools">See the tools</a>
+      <a class="btn btn-primary" href="#tools">See the tools</a>
+      <a class="btn" href="#research">See the research</a>
       <a class="btn" href="https://www.linkedin.com/in/omidgolchin/">LinkedIn</a>
     </p>
-    <p class="tools-note">The thread through all of it is one question: when can an AI output be trusted enough to act on? I test that with preregistered studies, I check it with validated simulators and libraries, and I turn what holds up into tools other people can use. Where a result did not hold up, the page says so.</p>
+    <p class="tools-note">The thread through all of it is one question: when can a model's output, whether from an AI agent or a simulator, be trusted enough to act on? I test that with preregistered studies, I check it with validated simulators and a public library, and I turn what holds up into tools other people can use. Where a result did not hold up, the page says so.</p>
   </section>
 
   <section id="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">Tools</h2>
     <p class="tools-note">Each tool runs in your browser. The optional AI fill sends your text only to the language-model provider whose key you enter.</p>
+
+    <h3 class="group-h">Operations and simulation</h3>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/tools/production-line-simulator.webp" alt="Screenshot of the Production Line Bottleneck Finder: the five-station line drawn as a diagram, with Paint marked as the bottleneck" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>Production Line Bottleneck Finder</h4>
+          <p>Enter your stations' output, variability and buffer space, and get the bottleneck and the output your line can really sustain.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/production-line-simulator/">Use it</a> <a href="https://github.com/omidgolchin/production-line-simulator">Code</a></p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/tools/ordering-policy-tester.webp" alt="Screenshot of the Ordering Policy Tester: the three ordering rules ranked by cost and bullwhip, with weekly sparklines" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>Ordering Policy Tester</h4>
+          <p>Compare three ordering rules for your supply chain stage, scored on your cost and how hard they whip the chain.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/ordering-policy-tester/">Use it</a> <a href="https://github.com/omidgolchin/ordering-policy-tester">Code</a></p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/tools/queue-simulator.webp" alt="Screenshot of the Call Center Staffing Planner: the live hour simulation with 16 agents on the phones and the recommendation" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>Call Center Staffing Planner</h4>
+          <p>Enter calls per hour and call length; get how many agents to schedule to hit your service target.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/queue-simulator/">Use it</a> <a href="https://github.com/omidgolchin/queue-simulator">Code</a> <a href="https://github.com/omidgolchin/call-center-queueing-study">Study</a></p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="group-h">Decisions under uncertainty</h3>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/tools/order-quantity-planner.webp" alt="Screenshot of the Order Quantity Planner: the verdict, Order 516 units, with expected profit, stock-out chance and checks" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>Order Quantity Planner</h4>
+          <p>Paste a product's past sales and your prices, and get how many units to order, the profit, and stock-out risk.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/order-quantity-planner/">Use it</a> <a href="https://github.com/omidgolchin/order-quantity-planner">Code</a></p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/tools/whyn.webp" alt="Screenshot of WhyN: a given sample size being checked — 300 per group entered, the verdict 'Too small to find an effect of 4 points', and the required 2,453 per group with the reason for each number" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>WhyN</h4>
+          <p>Enter the sample size you were given, or the one you can afford, and get a verdict you can defend: does it hold up, and why that many.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/whyn/">Use it</a> <a href="https://github.com/omidgolchin/whyn">Code</a></p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/tools/bayesian-ab-lab.webp" alt="Screenshot of the A/B Test Decision Tool: the difference and posterior charts beside the verdict, Ship B, with its checks" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>A/B Test Decision Tool</h4>
+          <p>Enter visitors and conversions for each version and get a verdict you can defend: ship, keep testing, or stop.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/bayesian-ab-lab/">Use it</a> <a href="https://github.com/omidgolchin/bayesian-ab-lab">Code</a></p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/tools/gpu-budget-planner.webp" alt="Screenshot of the GPU Budget Planner: the recommended buying plan, run it all on spot with an on-demand fallback, beside the settings rail" width="600" height="399" loading="lazy">
+        <div class="card-body">
+          <h4>GPU Budget Planner</h4>
+          <p>Enter the GPU-hours you need and your deadline; get a buying plan (reserve, on demand, spot, or mix) with risks.</p>
+          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/gpu-budget-planner/">Use it</a> <a href="https://github.com/omidgolchin/gpu-budget-planner">Code</a></p>
+        </div>
+      </article>
+    </div>
 
     <h3 class="group-h">Evaluating LLMs and agents</h3>
     <div class="cards">
@@ -69,70 +133,6 @@
           <h4>Which Draft Persuades?</h4>
           <p>Paste two drafts and get a calibrated verdict on which is more likely to change the reader's mind, and why.</p>
           <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/persuasion-checker/">Use it</a> <a href="https://github.com/omidgolchin/persuasion-checker">Code</a></p>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="group-h">Decisions under uncertainty</h3>
-    <div class="cards">
-      <article class="card">
-        <img src="assets/tools/bayesian-ab-lab.webp" alt="Screenshot of the A/B Test Decision Tool: the difference and posterior charts beside the verdict, Ship B, with its checks" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>A/B Test Decision Tool</h4>
-          <p>Enter visitors and conversions for each version and get a verdict you can defend: ship, keep testing, or stop.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/bayesian-ab-lab/">Use it</a> <a href="https://github.com/omidgolchin/bayesian-ab-lab">Code</a></p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="assets/tools/whyn.webp" alt="Screenshot of WhyN: a given sample size being checked — 300 per group entered, the verdict 'Too small to find an effect of 4 points', and the required 2,453 per group with the reason for each number" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>WhyN</h4>
-          <p>Enter the sample size you were given, or the one you can afford, and get a verdict you can defend: does it hold up, and why that many.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/whyn/">Use it</a> <a href="https://github.com/omidgolchin/whyn">Code</a></p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="assets/tools/gpu-budget-planner.webp" alt="Screenshot of the GPU Budget Planner: the recommended buying plan, run it all on spot with an on-demand fallback, beside the settings rail" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>GPU Budget Planner</h4>
-          <p>Enter the GPU-hours you need and your deadline; get a buying plan (reserve, on demand, spot, or mix) with risks.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/gpu-budget-planner/">Use it</a> <a href="https://github.com/omidgolchin/gpu-budget-planner">Code</a></p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="assets/tools/order-quantity-planner.webp" alt="Screenshot of the Order Quantity Planner: the verdict, Order 516 units, with expected profit, stock-out chance and checks" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>Order Quantity Planner</h4>
-          <p>Paste a product's past sales and your prices, and get how many units to order, the profit, and stock-out risk.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/order-quantity-planner/">Use it</a> <a href="https://github.com/omidgolchin/order-quantity-planner">Code</a></p>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="group-h">Operations and simulation</h3>
-    <div class="cards">
-      <article class="card">
-        <img src="assets/tools/queue-simulator.webp" alt="Screenshot of the Call Center Staffing Planner: the live hour simulation with 16 agents on the phones and the recommendation" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>Call Center Staffing Planner</h4>
-          <p>Enter calls per hour and call length; get how many agents to schedule to hit your service target.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/queue-simulator/">Use it</a> <a href="https://github.com/omidgolchin/queue-simulator">Code</a> <a href="https://github.com/omidgolchin/call-center-queueing-study">Study</a></p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="assets/tools/production-line-simulator.webp" alt="Screenshot of the Production Line Bottleneck Finder: the five-station line drawn as a diagram, with Paint marked as the bottleneck" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>Production Line Bottleneck Finder</h4>
-          <p>Enter your stations' output, variability and buffer space, and get the bottleneck and the output your line can really sustain.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/production-line-simulator/">Use it</a> <a href="https://github.com/omidgolchin/production-line-simulator">Code</a></p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="assets/tools/ordering-policy-tester.webp" alt="Screenshot of the Ordering Policy Tester: the three ordering rules ranked by cost and bullwhip, with weekly sparklines" width="600" height="399" loading="lazy">
-        <div class="card-body">
-          <h4>Ordering Policy Tester</h4>
-          <p>Compare three ordering rules for your supply chain stage, scored on your cost and how hard they whip the chain.</p>
-          <p class="card-actions"><a class="btn btn-primary" href="https://omidgolchin.github.io/ordering-policy-tester/">Use it</a> <a href="https://github.com/omidgolchin/ordering-policy-tester">Code</a></p>
         </div>
       </article>
     </div>
@@ -157,7 +157,7 @@
     <div class="glance">
       <div class="glance-row">
         <p class="glance-label">Interests</p>
-        <p>LLM agents and their evaluation; AI for engineering, operations and decisions, including forecasting, simulation and uncertainty quantification; adapting language models to specialised technical domains, including with synthetic data.</p>
+        <p>How far AI and simulation outputs can be trusted when engineering and operations decisions depend on them: LLM agents and their evaluation; simulation and digital twins; forecasting and uncertainty quantification; adapting language models to specialised technical domains, including with synthetic data.</p>
       </div>
       <div class="glance-row">
         <p class="glance-label">Working paper</p>
@@ -176,19 +176,18 @@
     <div class="study-list">
       <article class="study">
         <header class="study-head">
-          <h4>Error bars for repeated runs and pass@k</h4>
-          <span class="badge badge-live">Preregistered · in progress</span>
-        </header>
-        <p>A follow-on to the study below, asking whether the same interval problem appears when a model is run repeatedly on the same coding problems, and what that means for pass@k. The plan is registered publicly on the Open Science Framework. A pilot of 1,200 generations across three models is complete; the main run has not been run yet.</p>
-        <p class="study-links"><a href="https://doi.org/10.17605/OSF.IO/6SNXB">Registration</a></p>
-      </article>
-      <article class="study">
-        <header class="study-head">
           <h4>Can LLM-built simulators be trusted run after run?</h4>
           <span class="badge badge-done">Completed note · Dec 2026</span>
         </header>
         <p>I took three simulation models built by a language model and checked their system-level results over repeated runs. Judged by “did it get it right at least once in ten runs”, the models look good (0.56 to 0.98). Judged by “did it get it right in all ten runs”, the score is 0.00 on every system-level measure. Averages can look close while individual runs are far off, which is the gap a user of a simulator actually faces.</p>
         <p class="study-links muted">Not published; available on request.</p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4>Policymaker agents in simulated epidemics</h4>
+          <span class="badge badge-pilot">Pilot · Dec 2026</span>
+        </header>
+        <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
       </article>
       <article class="study">
         <header class="study-head">
@@ -200,10 +199,11 @@
       </article>
       <article class="study">
         <header class="study-head">
-          <h4>Policymaker agents in simulated epidemics</h4>
-          <span class="badge badge-pilot">Pilot · Dec 2026</span>
+          <h4>Error bars for repeated runs and pass@k</h4>
+          <span class="badge badge-live">Preregistered · in progress</span>
         </header>
-        <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
+        <p>A follow-on to the study below, asking whether the same interval problem appears when a model is run repeatedly on the same coding problems, and what that means for pass@k. The plan is registered publicly on the Open Science Framework. A pilot of 1,200 generations across three models is complete; the main run has not been run yet.</p>
+        <p class="study-links"><a href="https://doi.org/10.17605/OSF.IO/6SNXB">Registration</a></p>
       </article>
       <article class="study">
         <header class="study-head">
@@ -219,6 +219,14 @@
     <div class="study-list">
       <article class="study">
         <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/call-center-queueing-study">Where the call-center formula breaks, and can an LLM do queueing math?</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>Variable call lengths doubled the wait the standard formula predicts; asked directly, each of three open models was close on 9 of 15 scenarios.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/call-center-queueing-study">Code</a> <a href="https://omidgolchin.github.io/queue-simulator/">Tool built from it: Call Center Staffing Planner</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
           <h4><a href="https://omidgolchin.github.io/llm-eval-error-bars/">Error Bars for LLM Evals</a></h4>
           <span class="badge">Public</span>
         </header>
@@ -232,14 +240,6 @@
         </header>
         <p>A simulation of eight common design mistakes; giving one arm best-of-3 attempts produced a "significant" improvement in 91% of evals with no real effect.</p>
         <p class="study-links"><a href="https://github.com/omidgolchin/agent-eval-hazards-study">Code</a> <a href="https://omidgolchin.github.io/experiment-hazard-simulator/">Tool built from it: Agent Eval Planner</a></p>
-      </article>
-      <article class="study">
-        <header class="study-head">
-          <h4><a href="https://github.com/omidgolchin/call-center-queueing-study">Where the call-center formula breaks, and can an LLM do queueing math?</a></h4>
-          <span class="badge">Public</span>
-        </header>
-        <p>Variable call lengths doubled the wait the standard formula predicts; asked directly, each of three open models was close on 9 of 15 scenarios.</p>
-        <p class="study-links"><a href="https://github.com/omidgolchin/call-center-queueing-study">Code</a> <a href="https://omidgolchin.github.io/queue-simulator/">Tool built from it: Call Center Staffing Planner</a></p>
       </article>
       <article class="study">
         <header class="study-head">
@@ -272,13 +272,14 @@
     <h2 id="libraries-h">Library</h2>
     <article class="study">
       <header class="study-head">
-        <h4>spreadgate — a Python library for checking simulated populations</h4>
-        <span class="badge badge-pilot">In private development</span>
+        <h4><a href="https://github.com/omidgolchin/spreadgate">spreadgate — a Python library for checking simulated populations</a></h4>
+        <span class="badge badge-live">Public · v0.2.2</span>
       </header>
-      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide” — and it can work out in advance how much data a decisive check would need. Version 0.2.2, 77 tests. Honest status: in validation, the part that recommends a sample size did not meet the bar I set for it in advance, so that part is being rebuilt before any public release.</p>
-      <p class="study-links muted">The repository is private for now, so there is no public link; a description is available on request.</p>
+      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. 77 tests; MIT licence; install from GitHub (not on PyPI yet).</p>
+      <p>Honest status: the part that works out in advance how much data a decisive check needs did not meet its pre-set bar, and is being rebuilt.</p>
+      <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
     </article>
-    <p class="tools-note">The browser tools above are the public, ready-to-use side of the same work. The library is where the checking method itself lives.</p>
+    <p class="tools-note">The browser tools above are the ready-to-use side of the same work. The library is where the checking method itself lives.</p>
   </section>
 
   <section id="about" aria-labelledby="about-h">
