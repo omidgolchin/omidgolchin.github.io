@@ -153,31 +153,131 @@
 
   <section id="research" aria-labelledby="research-h">
     <h2 id="research-h">Research</h2>
-    <p><strong>Interests:</strong> LLM agents and their evaluation; AI for engineering, operations and decisions, including forecasting, simulation and uncertainty quantification; adapting language models to specialised technical domains, including with synthetic data.</p>
-    <p><strong>Working paper:</strong> “When Authority Replaces Verification: Error Propagation in Agentic Decision Systems.” In preparation; target journal: Decision Sciences.</p>
-    <p><strong>In progress:</strong> Do Language Models Overshoot When a Correction Gives a Direction but No Target? Preregistered; two pilots are complete and the test items are frozen. The main run has not been run yet, so there are no results to report.</p>
+
+    <div class="glance">
+      <div class="glance-row">
+        <p class="glance-label">Interests</p>
+        <p>LLM agents and their evaluation; AI for engineering, operations and decisions, including forecasting, simulation and uncertainty quantification; adapting language models to specialised technical domains, including with synthetic data.</p>
+      </div>
+      <div class="glance-row">
+        <p class="glance-label">Working paper</p>
+        <p>“When Authority Replaces Verification: Error Propagation in Agentic Decision Systems.” <span class="badge">In preparation</span> Target journal: Decision Sciences.</p>
+      </div>
+      <div class="glance-row">
+        <p class="glance-label">In progress</p>
+        <p>Do Language Models Overshoot When a Correction Gives a Direction but No Target? <span class="badge badge-live">Preregistered</span> Two pilots are complete and the test items are frozen. The main run has not been run yet, so there are no results to report.</p>
+      </div>
+    </div>
+
     <h3 class="group-h">Studies</h3>
     <p class="tools-note">Small independent studies, each with its plan frozen before the main run; not peer-reviewed. Statuses are as of December 2026.</p>
-    <ul class="studies">
-      <li><strong>Error bars for repeated runs and pass@k (preregistered, in progress)</strong>: a follow-on to the study below, asking whether the same interval problem appears when a model is run repeatedly on the same coding problems, and what that means for pass@k. The plan is registered publicly on the Open Science Framework (<a href="https://doi.org/10.17605/OSF.IO/6SNXB">registration</a>). A pilot of 1,200 generations across three models is complete; the main run has not been run yet.</li>
-      <li><strong>Can LLM-built simulators be trusted run after run? (completed note, December 2026)</strong>: I took three simulation models built by a language model and checked their system-level results over repeated runs. Judged by “did it get it right at least once in ten runs”, the models look good (0.56 to 0.98). Judged by “did it get it right in all ten runs”, the score is 0.00 on every system-level measure. Averages can look close while individual runs are far off, which is the gap a user of a simulator actually faces. Not published; available on request.</li>
-      <li><strong>Replication of a coding-agent testbed study (completed, December 2026)</strong>: an independent re-run of a published study of how many repeated runs a coding-agent benchmark needs. All 36 planned cells were run and the work was delivered privately to the original author. The corrected result is more modest than an early draft suggested: about two runs, not one, at the study's original tolerance. The repository is private, so there is no public link.</li>
-      <li><strong>Policymaker agents in simulated epidemics (pilot, December 2026)</strong>: I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</li>
-      <li><strong>How well calibrated are LLM judgments in a social-deduction game? (completed audit, December 2026)</strong>: on 2,460 judgments from a published Avalon dataset, a small open model's stated directions were about as good as a coin flip and its scores were poorly calibrated. A simple gate improved accuracy a little, but only by using a probability the original system does not actually produce; the gate that fits the original system did not help at this model size. Not sent or published; available on request.</li>
-      <li><strong><a href="https://omidgolchin.github.io/llm-eval-error-bars/">Error Bars for LLM Evals</a></strong>: on 6,000 real GSM8K runs from three models, the usual pooled 95% interval for an eval score contained the true accuracy only 69–80% of the time; intervals clustered by question held near 95%. <a href="https://github.com/omidgolchin/llm-eval-error-bars">Code and data</a></li>
-      <li><strong><a href="https://github.com/omidgolchin/agent-eval-hazards-study">How design hazards fake wins in LLM-agent experiments</a></strong>: a simulation of eight common design mistakes; giving one arm best-of-3 attempts produced a "significant" improvement in 91% of evals with no real effect. Tool built from it: <a href="https://omidgolchin.github.io/experiment-hazard-simulator/">Agent Eval Planner</a>.</li>
-      <li><strong><a href="https://github.com/omidgolchin/call-center-queueing-study">Where the call-center formula breaks, and can an LLM do queueing math?</a></strong>: variable call lengths doubled the wait the standard formula predicts; asked directly, each of three open models was close on 9 of 15 scenarios. Tool built from it: <a href="https://omidgolchin.github.io/queue-simulator/">Call Center Staffing Planner</a>.</li>
-      <li><strong><a href="https://github.com/omidgolchin/agent-experiment-methodology">Agent Experiment Methodology</a></strong>: an agent skill that audits the design of experiments on LLM agents, so that a model's hidden assumptions and confounds are caught before anything runs. In a pre-specified, blind-scored test on 10 designs with planted flaws, gpt-oss-120b caught 29 of 30 flaws without the skill and 30 of 30 with it, and with the skill marked every one as blocking; the flaws proved easy for this model, so the next test uses subtler ones. Its first real use, auditing the design of my overshoot study before the pilot, caught three problems that were fixed before any model was called.</li>
-      <li><strong><a href="https://github.com/omidgolchin/nova-load-forecasting">Can forecasting models keep up with data-center-driven demand?</a></strong>: a pre-registered two-year backtest of classic, deep-learning, foundation-model and LLM forecasters on hourly load in Dominion Energy's Virginia zone. A day ahead, the foundation models matched or beat a SARIMAX trained on years of the zone's data; a week ahead, SARIMAX's standing turned on a single differencing choice, and against the better-specified model the foundation models' edge disappeared. <a href="https://www.kaggle.com/code/omidgolchin/forecasting-northern-virginia-electricity-demand">Kaggle notebook</a></li>
-      <li><strong><a href="https://github.com/omidgolchin/Airline-Fuel-Optimization-with-SARIMAX">Forecasting an airline's fuel costs with SARIMAX</a></strong>: a Kaggle project rebuilt and validated end to end. The chosen specification, (1,1,1)×(1,1,1,7), scores a 28-day MASE of 0.37 against seasonal naive and prices the coming season's fuel budget at $1,867,844. <a href="https://www.kaggle.com/code/omidgolchin/optimizing-fuel-cost-predictions-using-sarimax">Kaggle notebook</a></li>
-    </ul>
+
+    <h3 class="sub-h">Recent work, December 2026</h3>
+    <div class="study-list">
+      <article class="study">
+        <header class="study-head">
+          <h4>Error bars for repeated runs and pass@k</h4>
+          <span class="badge badge-live">Preregistered · in progress</span>
+        </header>
+        <p>A follow-on to the study below, asking whether the same interval problem appears when a model is run repeatedly on the same coding problems, and what that means for pass@k. The plan is registered publicly on the Open Science Framework. A pilot of 1,200 generations across three models is complete; the main run has not been run yet.</p>
+        <p class="study-links"><a href="https://doi.org/10.17605/OSF.IO/6SNXB">Registration</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4>Can LLM-built simulators be trusted run after run?</h4>
+          <span class="badge badge-done">Completed note · Dec 2026</span>
+        </header>
+        <p>I took three simulation models built by a language model and checked their system-level results over repeated runs. Judged by “did it get it right at least once in ten runs”, the models look good (0.56 to 0.98). Judged by “did it get it right in all ten runs”, the score is 0.00 on every system-level measure. Averages can look close while individual runs are far off, which is the gap a user of a simulator actually faces.</p>
+        <p class="study-links muted">Not published; available on request.</p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4>Replication of a coding-agent testbed study</h4>
+          <span class="badge badge-done">Completed · Dec 2026</span>
+        </header>
+        <p>An independent re-run of a published study of how many repeated runs a coding-agent benchmark needs. All 36 planned cells were run and the work was delivered privately to the original author. The corrected result is more modest than an early draft suggested: about two runs, not one, at the study's original tolerance.</p>
+        <p class="study-links muted">The repository is private, so there is no public link.</p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4>Policymaker agents in simulated epidemics</h4>
+          <span class="badge badge-pilot">Pilot · Dec 2026</span>
+        </header>
+        <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4>How well calibrated are LLM judgments in a social-deduction game?</h4>
+          <span class="badge badge-done">Completed audit · Dec 2026</span>
+        </header>
+        <p>On 2,460 judgments from a published Avalon dataset, a small open model's stated directions were about as good as a coin flip and its scores were poorly calibrated. A simple gate improved accuracy a little, but only by using a probability the original system does not actually produce; the gate that fits the original system did not help at this model size.</p>
+        <p class="study-links muted">Not sent or published; available on request.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-h">Public studies, with code</h3>
+    <div class="study-list">
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://omidgolchin.github.io/llm-eval-error-bars/">Error Bars for LLM Evals</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>On 6,000 real GSM8K runs from three models, the usual pooled 95% interval for an eval score contained the true accuracy only 69–80% of the time; intervals clustered by question held near 95%.</p>
+        <p class="study-links"><a href="https://omidgolchin.github.io/llm-eval-error-bars/">Study page</a> <a href="https://github.com/omidgolchin/llm-eval-error-bars">Code and data</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/agent-eval-hazards-study">How design hazards fake wins in LLM-agent experiments</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>A simulation of eight common design mistakes; giving one arm best-of-3 attempts produced a "significant" improvement in 91% of evals with no real effect.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/agent-eval-hazards-study">Code</a> <a href="https://omidgolchin.github.io/experiment-hazard-simulator/">Tool built from it: Agent Eval Planner</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/call-center-queueing-study">Where the call-center formula breaks, and can an LLM do queueing math?</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>Variable call lengths doubled the wait the standard formula predicts; asked directly, each of three open models was close on 9 of 15 scenarios.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/call-center-queueing-study">Code</a> <a href="https://omidgolchin.github.io/queue-simulator/">Tool built from it: Call Center Staffing Planner</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/agent-experiment-methodology">Agent Experiment Methodology</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>An agent skill that audits the design of experiments on LLM agents, so that a model's hidden assumptions and confounds are caught before anything runs. In a pre-specified, blind-scored test on 10 designs with planted flaws, gpt-oss-120b caught 29 of 30 flaws without the skill and 30 of 30 with it, and with the skill marked every one as blocking; the flaws proved easy for this model, so the next test uses subtler ones. Its first real use, auditing the design of my overshoot study before the pilot, caught three problems that were fixed before any model was called.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/agent-experiment-methodology">Code</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/nova-load-forecasting">Can forecasting models keep up with data-center-driven demand?</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>A pre-registered two-year backtest of classic, deep-learning, foundation-model and LLM forecasters on hourly load in Dominion Energy's Virginia zone. A day ahead, the foundation models matched or beat a SARIMAX trained on years of the zone's data; a week ahead, SARIMAX's standing turned on a single differencing choice, and against the better-specified model the foundation models' edge disappeared.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/nova-load-forecasting">Code</a> <a href="https://www.kaggle.com/code/omidgolchin/forecasting-northern-virginia-electricity-demand">Kaggle notebook</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/Airline-Fuel-Optimization-with-SARIMAX">Forecasting an airline's fuel costs with SARIMAX</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>A Kaggle project rebuilt and validated end to end. The chosen specification, (1,1,1)×(1,1,1,7), scores a 28-day MASE of 0.37 against seasonal naive and prices the coming season's fuel budget at $1,867,844.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/Airline-Fuel-Optimization-with-SARIMAX">Code</a> <a href="https://www.kaggle.com/code/omidgolchin/optimizing-fuel-cost-predictions-using-sarimax">Kaggle notebook</a></p>
+      </article>
+    </div>
   </section>
 
   <section id="libraries" aria-labelledby="libraries-h">
     <h2 id="libraries-h">Library</h2>
-    <ul class="studies">
-      <li><strong>spreadgate — a Python library for checking simulated populations (in private development)</strong>: when a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide” — and it can work out in advance how much data a decisive check would need. Version 0.2.2, 77 tests. Honest status: in validation, the part that recommends a sample size did not meet the bar I set for it in advance, so that part is being rebuilt before any public release. The repository is private for now, so there is no public link; a description is available on request.</li>
-    </ul>
+    <article class="study">
+      <header class="study-head">
+        <h4>spreadgate — a Python library for checking simulated populations</h4>
+        <span class="badge badge-pilot">In private development</span>
+      </header>
+      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide” — and it can work out in advance how much data a decisive check would need. Version 0.2.2, 77 tests. Honest status: in validation, the part that recommends a sample size did not meet the bar I set for it in advance, so that part is being rebuilt before any public release.</p>
+      <p class="study-links muted">The repository is private for now, so there is no public link; a description is available on request.</p>
+    </article>
     <p class="tools-note">The browser tools above are the public, ready-to-use side of the same work. The library is where the checking method itself lives.</p>
   </section>
 
