@@ -55,10 +55,10 @@
     <article class="study">
       <header class="study-head">
         <h4><a href="https://github.com/omidgolchin/spreadgate">spreadgate — a Python library for checking simulated populations</a></h4>
-        <span class="badge badge-live">Public · v0.2.2</span>
+        <span class="badge badge-live">Public · v0.4.2 on PyPI</span>
       </header>
-      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. 77 tests; MIT licence; install from GitHub (not on PyPI yet).</p>
-      <p>Honest status: the part that works out in advance how much data a decisive check needs did not meet its pre-set bar, and is being rebuilt.</p>
+      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. Tested with continuous integration; MIT licence; <code>pip install spreadgate</code>.</p>
+      <p>Honest status: the study planner, which works out in advance how much data a decisive check needs, is marked experimental, because it failed two of the five setups in its pre-set validation.</p>
       <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
     </article>
     <p class="tools-note">The browser tools below are the ready-to-use side of the same work. The library is where the checking method itself lives.</p>
@@ -199,18 +199,19 @@
       </article>
       <article class="study">
         <header class="study-head">
-          <h4>Policymaker agents in simulated epidemics</h4>
+          <h4><a href="https://github.com/omidgolchin/policymaker-agents-open-weights">Policymaker agents in simulated epidemics</a></h4>
           <span class="badge badge-pilot">Pilot · Dec 2026</span>
         </header>
         <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/policymaker-agents-open-weights">Code and results</a></p>
       </article>
       <article class="study">
         <header class="study-head">
-          <h4>Replication of a coding-agent testbed study</h4>
+          <h4><a href="https://github.com/omidgolchin/coding-agent-testbed-replication">Replication of a coding-agent testbed study</a></h4>
           <span class="badge badge-done">Completed · Dec 2026</span>
         </header>
-        <p>An independent re-run of a published study of how many repeated runs a coding-agent benchmark needs. All 36 planned cells were run and the work was delivered privately to the original author. The corrected result is more modest than an early draft suggested: about two runs, not one, at the study's original tolerance.</p>
-        <p class="study-links muted">The repository is private, so there is no public link.</p>
+        <p>An independent re-run of a published study of how many repeated runs a coding-agent benchmark needs. All 36 planned runs were completed and the work was shared with the original author. The corrected result is more modest than an early draft suggested: about two runs, not one, at the study's original tolerance.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/coding-agent-testbed-replication">Code, data and write-up</a></p>
       </article>
       <article class="study">
         <header class="study-head">
@@ -227,6 +228,30 @@
         </header>
         <p>On 2,460 judgments from a published Avalon dataset, a small open model's stated directions were about as good as a coin flip and its scores were poorly calibrated. A simple gate improved accuracy a little, but only by using a probability the original system does not actually produce; the gate that fits the original system did not help at this model size.</p>
         <p class="study-links muted">Not sent or published; available on request.</p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/gated-llm-prior-avalon-pilot">Does gating an LLM prior change what a game-playing agent does?</a></h4>
+          <span class="badge badge-pilot">Preregistered pilot · Dec 2026</span>
+        </header>
+        <p>In live games of Avalon, a hybrid agent took nudges from an LLM's judgments. Gating those nudges by agreement across five samples changed 1.26% of decisions (95% CI 0.22% to 2.51%), because the samples usually agreed and the gate kept 95% of the nudges. A partial pilot: 38 of 120 planned games were completed before the run stopped.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/gated-llm-prior-avalon-pilot">Code and results</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/llm-scheduling-heuristics-reproduction">Reproducing LLM-discovered scheduling rules</a></h4>
+          <span class="badge badge-done">Completed · Dec 2026</span>
+        </header>
+        <p>A reproduction of a published study in which an LLM discovered dispatching rules for single-machine scheduling. The published averages reproduce to within a tenth of a percentage point. Instance by instance, one discovered rule wins broadly; the other beats its classic rival on the headline mean yet loses to it more often than it wins on every 20-job set.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/llm-scheduling-heuristics-reproduction">Code and results</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/rhetoric-moves-llm">Can open-weight LLMs find the rhetorical moves in stock pitches?</a></h4>
+          <span class="badge badge-done">Completed · Dec 2026</span>
+        </header>
+        <p>Open-weight models labelled the rhetorical moves defined in a published Rhetoric Mining study. Labelling from the move definitions alone, three small models predicted which pitches attract a recommendation about as well as the paper's hand-built lexicon (AUC 0.59 to 0.61 against 0.605). Neither added much once pitch length was known, and how repeatable the labels were depended more on the model than on the prompt.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/rhetoric-moves-llm">Code and results</a></p>
       </article>
     </div>
 
