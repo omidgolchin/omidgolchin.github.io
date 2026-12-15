@@ -57,7 +57,7 @@
         <h4><a href="https://github.com/omidgolchin/spreadgate">spreadgate — a Python library for checking simulated populations</a></h4>
         <span class="badge badge-live">Public · v0.4.2 on PyPI</span>
       </header>
-      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation (1,000 replications per regime) against bars fixed in advance, and any claim in a regime that missed its bar was cut rather than shipped. Tested with continuous integration; MIT licence; <code>pip install spreadgate</code>.</p>
+      <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation against bars fixed in advance, and the regimes where a check missed its bar are named in the documentation and in the tool's own output. Tested with continuous integration; MIT licence; <code>pip install spreadgate</code>.</p>
       <p>Honest status: the study planner, which works out in advance how much data a decisive check needs, is marked experimental, because it failed two of the five setups in its pre-set validation.</p>
       <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
     </article>
@@ -202,7 +202,7 @@
           <h4><a href="https://github.com/omidgolchin/policymaker-agents-open-weights">Policymaker agents in simulated epidemics</a></h4>
           <span class="badge badge-pilot">Pilot · Dec 2026</span>
         </header>
-        <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 cases per group when its own power calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
+        <p>I re-ran a published simulation of AI agents setting epidemic policy, using two open-weight models instead of the original closed model. The direction of the original findings did not hold up the same way on both models. A follow-up test designed to predict the outcome in advance came out inconclusive — it was run with 40 runs per arm when its own sample-size calculation called for 71 — so I report it as a pilot, not as a confirmation or a refutation.</p>
         <p class="study-links"><a href="https://github.com/omidgolchin/policymaker-agents-open-weights">Code and results</a></p>
       </article>
       <article class="study">
@@ -210,7 +210,7 @@
           <h4><a href="https://github.com/omidgolchin/coding-agent-testbed-replication">Replication of a coding-agent testbed study</a></h4>
           <span class="badge badge-done">Completed · Dec 2026</span>
         </header>
-        <p>An independent re-run of a published study of how many repeated runs a coding-agent benchmark needs. All 36 planned runs were completed and the work was shared with the original author. The corrected result is more modest than an early draft suggested: about two runs, not one, at the study's original tolerance.</p>
+        <p>A testbed for AI coding agents, described in an arXiv paper, ran each configuration once. I re-ran one stratum of it three times per configuration (36 runs in all) to measure how much scores vary from run to run, and how many runs a stable answer needs. The run-to-run spread was larger than the spread of the published scores. At the tolerance I preregistered, one run per configuration is enough; at the precision of the paper's own intervals, about two are needed, a reading I made after the fact and label as such. The work was delivered to the original author.</p>
         <p class="study-links"><a href="https://github.com/omidgolchin/coding-agent-testbed-replication">Code, data and write-up</a></p>
       </article>
       <article class="study">
@@ -242,7 +242,7 @@
           <h4><a href="https://github.com/omidgolchin/llm-scheduling-heuristics-reproduction">Reproducing LLM-discovered scheduling rules</a></h4>
           <span class="badge badge-done">Completed · Dec 2026</span>
         </header>
-        <p>A reproduction of a published study in which an LLM discovered dispatching rules for single-machine scheduling. The published averages reproduce to within a tenth of a percentage point. Instance by instance, one discovered rule wins broadly; the other beats its classic rival on the headline mean yet loses to it more often than it wins on every 20-job set.</p>
+        <p>A reproduction of a published study in which an LLM discovered dispatching rules for single-machine scheduling. The published averages reproduce to within a tenth of a percentage point. Instance by instance, on the paper's headline set, one discovered rule beats its classic rival on most instances; the other beats its rival on the mean yet loses to it more often than it wins, on all three 20-job sets checked.</p>
         <p class="study-links"><a href="https://github.com/omidgolchin/llm-scheduling-heuristics-reproduction">Code and results</a></p>
       </article>
       <article class="study">
