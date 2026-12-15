@@ -59,7 +59,7 @@
       </header>
       <p>When a simulator, a synthetic dataset or a digital twin produces a population of outcomes, spreadgate asks whether its spread matches the real population's spread, after separating ordinary run-to-run noise from real differences between units. It returns one of three verdicts — accept, refine, or “the data cannot decide”. Its checks were validated by Monte Carlo simulation against bars fixed in advance, and the regimes where a check missed its bar are named in the documentation and in the tool's own output. Tested with continuous integration; MIT licence; <code>pip install spreadgate</code>.</p>
       <p>Honest status: the study planner, which works out in advance how much data a decisive check needs, is marked experimental, because it failed two of the five setups in its pre-set validation.</p>
-      <p class="study-links"><a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
+      <p class="study-links"><a href="https://omidgolchin.github.io/spreadgate/">Documentation</a> <a href="https://pypi.org/project/spreadgate/">PyPI</a> <a href="https://github.com/omidgolchin/spreadgate">Code and README</a> <a href="https://github.com/omidgolchin/spreadgate/blob/main/VALIDATION.md">Validation evidence</a></p>
     </article>
     <p class="tools-note">The browser tools below are the ready-to-use side of the same work. The library is where the checking method itself lives.</p>
   </section>
@@ -231,6 +231,14 @@
       </article>
       <article class="study">
         <header class="study-head">
+          <h4><a href="https://github.com/omidgolchin/gated-llm-priors">Should a hybrid agent trust its LLM's judgment?</a></h4>
+          <span class="badge badge-done">Preregistered · Dec 2026</span>
+        </header>
+        <p>A hybrid Avalon agent combines a Bayesian graph with nudges from an LLM's judgments. Replaying 20 recorded human games offline, at 70B the LLM prior was valuable — it improved the graph's belief score from 0.148 to 0.086 (lower is better), a benefit consistent but small — while at 8B there was no clear effect either way. Filtering the nudges for reliability did not help: agreement gating was indistinguishable from using every nudge (indistinguishable, not shown equivalent), confidence gating was worse, and neither gate beat ungated at either size. Belief accuracy on recorded games only; nothing yet about win rate.</p>
+        <p class="study-links"><a href="https://github.com/omidgolchin/gated-llm-priors">Code and results</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
           <h4><a href="https://github.com/omidgolchin/gated-llm-prior-avalon-pilot">Does gating an LLM prior change what a game-playing agent does?</a></h4>
           <span class="badge badge-pilot">Preregistered pilot · Dec 2026</span>
         </header>
@@ -296,6 +304,14 @@
         </header>
         <p>A pre-registered two-year backtest of classic, deep-learning, foundation-model and LLM forecasters on hourly load in Dominion Energy's Virginia zone. A day ahead, the foundation models matched or beat a SARIMAX trained on years of the zone's data; a week ahead, SARIMAX's standing turned on a single differencing choice, and against the better-specified model the foundation models' edge disappeared.</p>
         <p class="study-links"><a href="https://github.com/omidgolchin/nova-load-forecasting">Code</a> <a href="https://www.kaggle.com/code/omidgolchin/forecasting-northern-virginia-electricity-demand">Kaggle notebook</a></p>
+      </article>
+      <article class="study">
+        <header class="study-head">
+          <h4><a href="https://omidgolchin.github.io/grid-load-index/">Grid Load Forecasting Index</a></h4>
+          <span class="badge">Public</span>
+        </header>
+        <p>How good are time-series foundation models at hourly electricity demand, with no training on this data? A versioned leaderboard runs ten of them zero-shot across 49 US balancing authorities, against simple baselines and each grid operator's own day-ahead forecast. Two models share the top spot and most beat the classic statistical baseline, but the operators' own forecasts are still best day-ahead, and most models' intervals are too narrow: at an 80% target, most cover only 72–75% of outcomes.</p>
+        <p class="study-links"><a href="https://omidgolchin.github.io/grid-load-index/">Interactive leaderboard</a> <a href="https://github.com/omidgolchin/grid-load-index">Code and results</a></p>
       </article>
       <article class="study">
         <header class="study-head">
